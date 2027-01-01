@@ -1998,6 +1998,22 @@
     }
 
   </style>
+<style>
+/* Arreglo iPhone/Safari */
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+html, body { position: fixed; inset: 0; width: 100%; height: 100%; }
+#game-canvas { position: fixed; top: 0; left: 0; width: 100%; height: 100%; }
+* { touch-action: manipulation; }
+</style>
+<script>
+// Safari ignora user-scalable=no: bloqueamos el zoom con dos dedos y con doble toque
+['gesturestart','gesturechange','gestureend','dblclick'].forEach(t =>
+  document.addEventListener(t, e => e.preventDefault(), { passive: false }));
+// Reajustar cuando Safari muestra u oculta sus barras o se gira el teléfono
+const reajustar = () => window.dispatchEvent(new Event('resize'));
+window.visualViewport && visualViewport.addEventListener('resize', reajustar);
+['orientationchange','pageshow','load'].forEach(t => window.addEventListener(t, () => setTimeout(reajustar, 300)));
+</script>
 </head>
 <body>
   <canvas id="game-canvas" tabindex="-1"></canvas>
